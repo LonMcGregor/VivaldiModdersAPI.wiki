@@ -179,8 +179,10 @@ Type | Argument | Notes
 ### vivaldi.utilities.selectLocalImage()
 Type | Argument | Notes
 ---|---|---
-`utilities.SelectLocalImageParams`|params|
-`function`|callback|*(Optional)*
+`object` (`utilities.SelectLocalImageParams`)|params|Must have property `title` (title of the dialog window), and exactly one of `preferencePath` (path to a preference from `vivaldi.prefs`; that pref must contain URL data) and `thumbnailBookmarkId` (ID of bookmark the image should be assigned to), all of type `string`.
+`function`|callback|*(Optional)* Takes one parameter: (`boolean`) if the image was chosen (or the dialog was closed without choosing one).
+
+Opens system file chooser dialog to select an image (thumbnail for a bookmark or any image set in `vivaldi.prefs`) and assigns URL to it to the bookmark or pref (if successful).
 
 
 ### vivaldi.utilities.setBlockThirdPartyCookies()
